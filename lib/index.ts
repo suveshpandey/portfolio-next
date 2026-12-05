@@ -251,5 +251,5 @@ export const CONTACT = {
   github: "https://github.com/suveshpandey",
   twitter: "https://twitter.com/suvesh_298",
   resume:
-    "https://drive.google.com/file/d/1zHzOiL370mWoRrCARI_nlnuTjewu4Fn8/view"
+    "https://drive.google.com/file/d/1DLZrav7L9W2t5f3L6q3cnJzRiUr-fxzO/view"
 };
