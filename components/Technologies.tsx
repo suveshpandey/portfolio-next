@@ -1,69 +1,79 @@
 "use client";
-import { motion } from "motion/react";
-import SectionHeader from "@/components/SectionHeader";
 
-const skillGroups = [
-  { label: "Languages", skills: ["C++", "JavaScript", "TypeScript", "Python"] },
-  { label: "Frontend", skills: ["React", "Next.js", "Tailwind CSS", "TanStack Query"] },
+const pillars = [
   {
-    label: "Backend",
-    skills: [
-      "Node.js",
-      "Express.js",
-      "FastAPI",
-      "REST APIs",
-      "WebSockets",
-      "Server-Sent Events",
-      "BullMQ",
+    num: "01",
+    category: "Backend",
+    items: [
+      "Node.js, TypeScript & Express",
+      "Python & FastAPI microservices",
+      "WebSockets, SSE & RBAC",
     ],
   },
   {
-    label: "Databases",
-    skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Prisma"],
-  },
-  {
-    label: "AI Engineering",
-    skills: [
-      "LLM function calling",
-      "RAG",
-      "Multi-agent pipelines",
-      "Deepgram STT",
-      "Cartesia TTS",
+    num: "02",
+    category: "Frontend",
+    items: [
+      "Next.js & React 19",
+      "Tailwind CSS & shadcn/ui",
+      "Web Audio API & real-time UI",
     ],
   },
   {
-    label: "Cloud & Tools",
-    skills: ["AWS (S3, EC2, SQS, SES)", "Vercel Sandbox", "Docker", "Git"],
+    num: "03",
+    category: "AI & Voice",
+    items: [
+      "Pipecat, Deepgram & Cartesia",
+      "RAG pipelines & Gemini",
+      "Autonomous agents & tool use",
+    ],
+  },
+  {
+    num: "04",
+    category: "Infra & Data",
+    items: [
+      "PostgreSQL, Prisma & Kysely",
+      "Redis, BullMQ & MongoDB",
+      "AWS (S3, SES, Kendra, SQS)",
+    ],
   },
 ];
 
 export default function Technologies() {
   return (
     <section id="technologies" className="section-wrapper w-full">
-      <SectionHeader title="Skills" />
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+        <div className="flex flex-wrap items-baseline gap-3">
+          <h2 className="text-xl font-bold tracking-tight text-foreground">
+            What I work on
+          </h2>
+          <span className="text-sm text-muted-foreground">
+            Not tied to one stack.
+          </span>
+        </div>
+        <a
+          href="#about"
+          className="text-sm font-medium text-blue-600 transition-colors hover:text-blue-700"
+        >
+          More about me →
+        </a>
+      </div>
 
-      {/* A label column on the left, the pills on the right, a hairline between rows */}
-      <div className="divide-y divide-border">
-        {skillGroups.map((group) => (
+      <div className="grid grid-cols-1 divide-y divide-border border border-border sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        {pillars.map((pillar) => (
           <div
-            key={group.label}
-            className="grid gap-3 py-5 first:pt-0 last:pb-0 sm:grid-cols-[168px_1fr] sm:gap-6 sm:py-6 sm:first:pt-0 sm:last:pb-0"
+            key={pillar.num}
+            className="flex flex-col gap-2.5 p-5 sm:border-b sm:border-border lg:border-b-0"
           >
-            <h3 className="text-[14px] font-semibold tracking-[-0.01em] text-foreground sm:pt-1.5">
-              {group.label}
+            <span className="font-mono text-xs text-muted-foreground">
+              {pillar.num}
+            </span>
+            <h3 className="text-base font-semibold text-foreground">
+              {pillar.category}
             </h3>
-            <ul className="flex flex-wrap gap-2">
-              {group.skills.map((skill, i) => (
-                <motion.li
-                  key={skill}
-                  initial={{ opacity: 0, y: 4 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.35, delay: i * 0.025, ease: [0.25, 0.46, 0.45, 0.94] }}
-                  className="skill-pill"
-                >
-                  {skill}
-                </motion.li>
+            <ul className="mt-0.5 flex list-disc flex-col gap-1.5 pl-4 text-sm text-muted-foreground marker:text-muted-foreground/50">
+              {pillar.items.map((item) => (
+                <li key={item}>{item}</li>
               ))}
             </ul>
           </div>

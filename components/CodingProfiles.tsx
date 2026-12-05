@@ -1,120 +1,161 @@
 "use client";
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import GitHubCalendar from "react-github-calendar";
-import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 import SectionHeader from "@/components/SectionHeader";
 
-const GITHUB_ACCOUNTS = [
-  { id: "personal" as const, username: "suveshpandey", label: "Personal" },
-  { id: "work" as const, username: "suvesheuron", label: "Work (Euron)" },
+const githubAccounts = [
+  {
+    id: "personal",
+    label: "Personal",
+    username: "suveshpandey",
+    href: "https://github.com/suveshpandey",
+  },
+  {
+    id: "work",
+    label: "Work",
+    username: "suvesheuron",
+    href: "https://github.com/suvesheuron",
+  },
+] as const;
+
+const profiles = [
+  {
+    name: "LeetCode",
+    handle: "@suvesh_pandey",
+    href: "https://leetcode.com/u/suvesh_pandey/",
+    icon: "/images/socialImgs/leetcode-icon.png",
+  },
+  {
+    name: "Codeforces",
+    handle: "@suvesh_29",
+    badge: "Pupil",
+    href: "https://codeforces.com/profile/suvesh_29",
+    icon: "/images/socialImgs/codeforces-icon.png",
+  },
 ];
 
-// Lavender calendar scale to match the theme accent
-const CALENDAR_THEME = {
-  light: ["#ebe6f6", "#d3c9f5", "#b0a0ee", "#8870e0", "#5b43c9"],
-  dark: ["#ebe6f6", "#d3c9f5", "#b0a0ee", "#8870e0", "#5b43c9"],
-};
-
-const themeMode = "light" as const;
-
 export default function CodingProfiles() {
-  const [githubAccount, setGithubAccount] = useState<"personal" | "work">("personal");
-  const current = GITHUB_ACCOUNTS.find((a) => a.id === githubAccount) ?? GITHUB_ACCOUNTS[0];
+  const [selectedId, setSelectedId] = useState<"personal" | "work">("personal");
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    const sync = () =>
+      setIsDark(document.documentElement.classList.contains("dark"));
+    sync();
+    window.addEventListener("theme-change", sync);
+    return () => window.removeEventListener("theme-change", sync);
+  }, []);
+
+  const activeAccount =
+    githubAccounts.find((a) => a.id === selectedId) ?? githubAccounts[0];
 
   return (
-    <div id="coding-profiles" className="section-wrapper w-full">
-      <SectionHeader title="Coding Profiles" />
+    <section id="coding-profiles" className="section-wrapper w-full">
+      <SectionHeader
+        title="Coding Profiles"
+        subtitle="Open-source activity and competitive programming."
+      />
 
-      {/* GitHub Card */}
-      <motion.div
-        whileInView={{ opacity: 1, y: 0 }}
-        initial={{ opacity: 0, y: 40 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 1 }}
-        className="mb-6 w-full"
-      >
-        <div className="section-card rounded-xl p-6 flex flex-col gap-6 transition-all duration-200">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div className="min-w-0">
-              <h3 className="text-xl font-semibold text-foreground">
-                GitHub — {current.label}
-              </h3>
-              <a
-                href={`https://github.com/${current.username}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-1 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
-              >
-                github.com/{current.username}
-                <ExternalLink size={13} className="shrink-0" />
-              </a>
-            </div>
-            {/* Toggle: Personal vs Work account */}
-            <div className="flex w-full shrink-0 rounded-lg border border-border bg-background/70 p-1 gap-0.5 sm:w-auto">
-              {GITHUB_ACCOUNTS.map((acc) => (
-                <button
-                  key={acc.id}
-                  type="button"
-                  onClick={() => setGithubAccount(acc.id)}
-                  className={`flex-1 px-4 py-2 rounded-md text-sm font-medium transition-colors sm:flex-initial ${
-                    githubAccount === acc.id
-                      ? "bg-foreground text-background shadow-sm"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
-                  }`}
-                >
-                  {acc.label}
-                </button>
-              ))}
-            </div>
+      <div className="border border-border bg-background">
+        {/* Top bar: Personal / Work toggle + GitHub link */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-card px-4 py-3">
+          <div className="flex items-center gap-2">
+            <Github className="h-4 w-4 text-foreground" />
+            <span className="text-xs font-semibold text-foreground">
+              GitHub Contributions
+            </span>
           </div>
-          <div className="w-full overflow-x-auto flex flex-col items-center justify-center bg-background/60 rounded-lg gap-2 py-2">
-            <div key={`github-calendar-${current.username}`} className="w-full flex justify-center">
-              <GitHubCalendar
-                username={current.username}
-                year="last"
-                fontSize={16}
-                colorScheme={themeMode}
-                theme={CALENDAR_THEME}
-                hideColorLegend
-                hideMonthLabels
-                errorMessage={`Could not load contributions for ${current.username}. View profile on GitHub.`}
-              />
+
+          <div className="flex items-center gap-2">
+            <div className="inline-flex border border-border bg-background">
+              {githubAccounts.map((acc) => {
+                const isActive = acc.id === selectedId;
+                return (
+                  <button
+                    key={acc.id}
+                    type="button"
+                    onClick={() => setSelectedId(acc.id)}
+                    className={`px-3 py-1 font-mono text-xs transition-colors ${
+                      isActive
+                        ? "bg-foreground text-background"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {acc.label}
+                  </button>
+                );
+              })}
             </div>
-            <p className="text-xs text-muted-foreground">
-              Contributions in the last 365 days (rolling from today)
-            </p>
+
+            <a
+              href={activeAccount.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 border border-border bg-background px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+            >
+              @{activeAccount.username}
+              <ArrowUpRight className="h-3 w-3" />
+            </a>
           </div>
         </div>
-      </motion.div>
 
-      {/* LeetCode Card */}
-      <motion.div
-        whileInView={{ opacity: 1, y: 0 }}
-        initial={{ opacity: 0, y: 40 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 1, delay: 0.3 }}
-        className="w-full"
-      >
-        <div className="section-card rounded-xl p-6 flex flex-col gap-6 transition-all duration-200">
+        {/* Calendar */}
+        <div className="flex justify-center overflow-x-auto p-5">
+          <GitHubCalendar
+            key={`${activeAccount.username}-${isDark ? "dark" : "light"}`}
+            username={activeAccount.username}
+            colorScheme={isDark ? "dark" : "light"}
+            blockSize={12}
+            blockMargin={4}
+            fontSize={12}
+            labels={{
+              totalCount: "{{count}} contributions in the last year",
+            }}
+          />
+        </div>
+      </div>
+
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {profiles.map((p) => (
           <a
-            href="https://leetcode.com/u/suveshpandey/"
+            key={p.name}
+            href={p.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-fit text-xl font-semibold py-1 text-foreground transition-colors"
+            className="group flex items-center justify-between border border-border bg-card px-4 py-3 transition-colors hover:border-foreground/25"
           >
-            LeetCode Profile
+            <div className="flex items-center gap-3">
+              <div className="relative h-7 w-7 shrink-0 overflow-hidden bg-secondary p-1">
+                <Image
+                  src={p.icon}
+                  alt={p.name}
+                  fill
+                  sizes="28px"
+                  className="object-contain p-0.5"
+                />
+              </div>
+              <div>
+                <p className="text-sm font-medium text-foreground">{p.name}</p>
+                <p className="font-mono text-xs text-muted-foreground">
+                  {p.handle}
+                  {"badge" in p && p.badge && (
+                    <>
+                      {" · "}
+                      <span className="font-semibold text-emerald-600">
+                        {p.badge}
+                      </span>
+                    </>
+                  )}
+                </p>
+              </div>
+            </div>
+            <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
           </a>
-          <div className="w-full overflow-x-auto flex justify-center rounded-lg bg-background/60">
-            <img
-              key={themeMode}
-              src={`https://leetcard.jacoblin.cool/suveshpandey?ext=heatmap&theme=${themeMode}`}
-              alt="LeetCode Stats"
-              className="w-full rounded-md transition-transform duration-300"
-            />
-          </div>
-        </div>
-      </motion.div>
-    </div>
+        ))}
+      </div>
+    </section>
   );
 }
