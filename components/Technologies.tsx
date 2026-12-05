@@ -1,71 +1,86 @@
 "use client";
-import { motion } from "motion/react";
+
 import SectionHeader from "@/components/SectionHeader";
 
 const skillGroups = [
-  { label: "Languages", skills: ["C++", "JavaScript", "TypeScript", "Python"] },
-  { label: "Frontend", skills: ["React", "Next.js", "Tailwind CSS", "TanStack Query"] },
   {
-    label: "Backend",
-    skills: [
+    category: "Backend & Systems",
+    items: [
       "Node.js",
-      "Express.js",
+      "TypeScript",
+      "Express",
+      "Python",
       "FastAPI",
-      "REST APIs",
       "WebSockets",
       "Server-Sent Events",
-      "BullMQ",
+      "RBAC & Multi-Tenancy",
     ],
   },
   {
-    label: "Databases",
-    skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Prisma"],
+    category: "Frontend",
+    items: [
+      "Next.js",
+      "React 19",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Framer Motion",
+      "Web Audio API",
+    ],
   },
   {
-    label: "AI Engineering",
-    skills: [
-      "LLM function calling",
-      "RAG",
-      "Multi-agent pipelines",
+    category: "AI & Voice",
+    items: [
+      "Pipecat",
       "Deepgram STT",
       "Cartesia TTS",
+      "Google Gemini",
+      "RAG Pipelines",
+      "LLM Function Calling",
+      "Azure AI Speech",
     ],
   },
   {
-    label: "Cloud & Tools",
-    skills: ["AWS (S3, EC2, SQS, SES)", "Vercel Sandbox", "Docker", "Git"],
+    category: "Data & Infrastructure",
+    items: [
+      "PostgreSQL",
+      "Prisma",
+      "Kysely",
+      "MongoDB",
+      "Redis",
+      "BullMQ",
+      "AWS (S3, SES, Kendra, SQS)",
+      "Vercel Sandbox",
+    ],
   },
 ];
 
 export default function Technologies() {
   return (
     <section id="technologies" className="section-wrapper w-full">
-      <SectionHeader title="Skills" />
+      <SectionHeader
+        title="Skills"
+        subtitle="Core technologies and systems I use to ship production software."
+      />
 
-      {/* A label column on the left, the pills on the right, a hairline between rows */}
-      <div className="divide-y divide-border">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {skillGroups.map((group) => (
           <div
-            key={group.label}
-            className="grid gap-3 py-5 first:pt-0 last:pb-0 sm:grid-cols-[168px_1fr] sm:gap-6 sm:py-6 sm:first:pt-0 sm:last:pb-0"
+            key={group.category}
+            className="border border-border bg-card p-5"
           >
-            <h3 className="text-[14px] font-semibold tracking-[-0.01em] text-foreground sm:pt-1.5">
-              {group.label}
+            <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-foreground">
+              {group.category}
             </h3>
-            <ul className="flex flex-wrap gap-2">
-              {group.skills.map((skill, i) => (
-                <motion.li
-                  key={skill}
-                  initial={{ opacity: 0, y: 4 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.35, delay: i * 0.025, ease: [0.25, 0.46, 0.45, 0.94] }}
-                  className="skill-pill"
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {group.items.map((item) => (
+                <span
+                  key={item}
+                  className="border border-border bg-background px-2.5 py-1 font-mono text-xs text-muted-foreground"
                 >
-                  {skill}
-                </motion.li>
+                  {item}
+                </span>
               ))}
-            </ul>
+            </div>
           </div>
         ))}
       </div>

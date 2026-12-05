@@ -1,191 +1,187 @@
 "use client";
+
 import { useState } from "react";
-import { motion } from "motion/react";
-import { ArrowUp, ArrowUpRight, Check, Copy, Download, FileText, Mail, MapPin, Phone } from "lucide-react";
-import { FaGithub, FaLinkedinIn } from "react-icons/fa";
-import { BsTwitterX } from "react-icons/bs";
+import { ArrowUpRight, Check, Copy, Linkedin, Mail, Phone, Twitter } from "lucide-react";
 import { CONTACT } from "@/lib";
-import { getLenis } from "@/lib/lenis";
 
-const external = { target: "_blank", rel: "noopener noreferrer" } as const;
-
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 18 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.3 },
-  transition: { duration: 0.55, delay, ease: [0.25, 0.46, 0.45, 0.94] as const },
-});
+const PHONE_DISPLAY = "+91 7224899871";
 
 export default function Contact() {
-  const [copied, setCopied] = useState<"email" | "phone" | null>(null);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
 
-  const copy = (text: string, field: "email" | "phone") => {
-    navigator.clipboard
-      .writeText(text)
-      .then(() => {
-        setCopied(field);
-        setTimeout(() => setCopied((c) => (c === field ? null : c)), 2000);
-      })
-      .catch(() => {});
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
   };
 
-  const phone = `+91 ${CONTACT.phoneNo}`;
-  const mailto = `https://mail.google.com/mail/?view=cm&fs=1&to=${CONTACT.email}`;
-
-  const profiles = [
-    { label: "GitHub", href: CONTACT.github, icon: <FaGithub size={15} /> },
-    { label: "LinkedIn", href: CONTACT.linkedin, icon: <FaLinkedinIn size={15} /> },
-    { label: "X", href: CONTACT.twitter, icon: <BsTwitterX size={14} /> },
-  ];
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText(PHONE_DISPLAY);
+      setCopiedPhone(true);
+      setTimeout(() => setCopiedPhone(false), 2000);
+    } catch {
+      // ignore clipboard errors
+    }
+  };
 
   return (
-    <section id="contact" className="section-wrapper relative w-full">
-      {/* Soft pastel glow behind the heading (no z-index, so it stays above the page wash) */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-6 mx-auto h-[360px] max-w-[620px]">
-        <div className="absolute left-2 top-8 h-56 w-56 rounded-full bg-pink-300/40 blur-3xl" />
-        <div className="absolute right-2 top-16 h-64 w-64 rounded-full bg-indigo-300/40 blur-3xl" />
-      </div>
+    <section id="contact" className="section-wrapper w-full pb-20">
+      <div className="w-full">
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
+          CONTACT · HIRING
+        </p>
 
-      <div className="relative flex flex-col items-center text-center">
-        <motion.p {...fadeUp(0)} className="eyebrow">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-50" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-          </span>
-          Available for work
-        </motion.p>
+        <h2 className="mt-2.5 text-2xl font-semibold tracking-tight text-foreground sm:text-[1.75rem]">
+          Hiring? I&apos;d like to hear about it.
+        </h2>
 
-        <motion.h2
-          {...fadeUp(0.06)}
-          className="mt-6 text-[clamp(2.4rem,8vw,3.9rem)] font-semibold leading-[1.04] tracking-[-0.045em] text-foreground"
-        >
-          Let&apos;s build{" "}
-          <span className="text-accent">
-            something.
-          </span>
-        </motion.h2>
-
-        <motion.p
-          {...fadeUp(0.12)}
-          className="mt-5 max-w-[440px] text-[15.5px] leading-[1.75] text-muted-foreground"
-        >
-          I&apos;m open to full-time and remote roles, and to interesting AI and full-stack
-          projects. Email is the fastest way to reach me.
-        </motion.p>
-
-        {/* Primary action: email + copy */}
-        <motion.div
-          {...fadeUp(0.18)}
-          className="mt-9 flex w-full max-w-[430px] items-stretch gap-2"
-        >
-          <a
-            href={mailto}
-            {...external}
-            className="btn btn-dark min-w-0 flex-1 !justify-between !gap-3 !px-5 !py-4 !text-[14px]"
-          >
-            <span className="flex min-w-0 items-center gap-2.5">
-              <Mail size={16} className="shrink-0" />
-              <span className="truncate">{CONTACT.email}</span>
+        <div className="mt-7 border border-border bg-background">
+          {/* Header bar */}
+          <div className="flex items-center justify-between border-b border-border bg-card px-5 py-3 text-xs">
+            <span className="font-semibold text-foreground">
+              Reach me for hiring
             </span>
-            <ArrowUpRight size={17} className="btn-arrow btn-arrow-ne shrink-0" />
-          </a>
-          <button
-            type="button"
-            onClick={() => copy(CONTACT.email, "email")}
-            aria-label="Copy email address"
-            className="btn btn-light shrink-0 !px-4 !text-[13px]"
-          >
-            {copied === "email" ? (
-              <Check size={16} className="text-accent" />
-            ) : (
-              <Copy size={16} />
-            )}
-            <span className="hidden min-[400px]:inline">{copied === "email" ? "Copied" : "Copy"}</span>
-          </button>
-        </motion.div>
-        <span className="sr-only" aria-live="polite">
-          {copied ? "Copied to clipboard" : ""}
-        </span>
+            <span className="text-muted-foreground">
+              Email, Phone, LinkedIn or X
+            </span>
+          </div>
 
-        {/* Profiles + resume */}
-        <motion.div
-          {...fadeUp(0.24)}
-          className="mt-4 flex max-w-[520px] flex-wrap items-center justify-center gap-2"
-        >
-          {profiles.map((p) => (
+          {/* Email & Phone block */}
+          <div className="grid grid-cols-1 divide-y divide-border border-b border-border md:grid-cols-2 md:divide-x md:divide-y-0">
+            {/* Email */}
+            <div className="p-5">
+              <div className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm font-medium text-foreground">Email</span>
+                <span className="border border-border bg-card px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                  BEST FOR WORK
+                </span>
+              </div>
+
+              <p className="mt-3 font-mono text-lg font-medium text-blue-600 sm:text-xl">
+                {CONTACT.email}
+              </p>
+
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  className="inline-flex items-center justify-center bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
+                >
+                  Email me
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1.5 border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5 text-muted-foreground" />
+                      Copy email
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+
+            {/* Phone */}
+            <div className="p-5">
+              <div className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 text-muted-foreground" />
+                <span className="text-sm font-medium text-foreground">Phone</span>
+              </div>
+
+              <p className="mt-3 font-mono text-lg font-medium text-foreground sm:text-xl">
+                {PHONE_DISPLAY}
+              </p>
+
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                <a
+                  href={`tel:${PHONE_DISPLAY.replace(/\s+/g, "")}`}
+                  className="inline-flex items-center justify-center bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
+                >
+                  Call me
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyPhone}
+                  className="inline-flex items-center gap-1.5 border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+                >
+                  {copiedPhone ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" />
+                      Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5 text-muted-foreground" />
+                      Copy number
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* LinkedIn & X row */}
+          <div className="grid grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-x sm:divide-y-0">
             <a
-              key={p.label}
-              href={p.href}
-              {...external}
-              className="btn btn-light !gap-2 !px-4 !py-2.5"
+              href={CONTACT.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between px-5 py-4 transition-colors hover:bg-card"
             >
-              {p.icon}
-              {p.label}
+              <div className="flex items-center gap-3">
+                <Linkedin className="h-4 w-4 text-foreground" />
+                <div>
+                  <p className="text-sm font-semibold text-foreground">
+                    Message on LinkedIn
+                  </p>
+                  <p className="font-mono text-xs text-muted-foreground">
+                    in/suvesh-pandey
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
             </a>
-          ))}
-          <a href={CONTACT.resume} {...external} className="btn btn-light !gap-2 !px-4 !py-2.5">
-            <FileText size={15} />
-            Resume
-            <ArrowUpRight size={14} className="btn-arrow btn-arrow-ne" />
-          </a>
-          <a
-            href="/suvesh_resume.pdf"
-            download="Suvesh_Pandey_Resume.pdf"
-            className="btn btn-light !gap-2 !px-4 !py-2.5"
-          >
-            <Download size={15} />
-            PDF
-          </a>
-        </motion.div>
 
-        {/* Quiet details */}
-        <motion.div
-          {...fadeUp(0.3)}
-          className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[13.5px] text-muted-foreground"
-        >
-          <span className="inline-flex items-center gap-2">
-            <MapPin size={14} />
-            India · open to remote
-          </span>
-          <button
-            type="button"
-            onClick={() => copy(phone, "phone")}
-            className="group inline-flex items-center gap-2 transition-colors hover:text-foreground"
-          >
-            <Phone size={14} />
-            <span className="tabular-nums">{phone}</span>
-            <span className="text-[12px] text-accent">
-              {copied === "phone" ? "Copied" : "Copy"}
-            </span>
-          </button>
-        </motion.div>
+            <a
+              href={CONTACT.twitter}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between px-5 py-4 transition-colors hover:bg-card"
+            >
+              <div className="flex items-center gap-3">
+                <Twitter className="h-4 w-4 text-foreground" />
+                <div>
+                  <p className="text-sm font-semibold text-foreground">
+                    DM on X
+                  </p>
+                  <p className="font-mono text-xs text-muted-foreground">
+                    @suvesh_298
+                  </p>
+                </div>
+              </div>
+              <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+            </a>
+          </div>
+        </div>
       </div>
 
-      <footer className="relative mt-20 w-full">
-        {/* Hairline that fades out at both ends */}
-        <div
-          aria-hidden
-          className="h-px w-full bg-gradient-to-r from-transparent via-[var(--line)] to-transparent"
-        />
-        {/* One row at every width: copyright on the left, back to top on the right */}
-        <div className="mt-5 flex flex-nowrap items-center justify-between gap-3">
-          <p className="min-w-0 truncate whitespace-nowrap text-[12.5px] text-muted-foreground">
-            © {new Date().getFullYear()} Suvesh Pandey
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              const lenis = getLenis();
-              if (lenis) lenis.scrollTo(0, { duration: 1.4 });
-              else window.scrollTo({ top: 0, behavior: "smooth" });
-            }}
-            className="btn btn-light shrink-0 whitespace-nowrap !gap-2 !px-4 !py-2.5 !text-[13px]"
-          >
-            <ArrowUp size={15} className="btn-arrow btn-arrow-up" />
-            <span className="hidden min-[360px]:inline">Back to top</span>
-            <span className="min-[360px]:hidden">Top</span>
-          </button>
-        </div>
+      <footer className="mt-14 flex items-center justify-between border-t border-border pt-6 font-mono text-xs text-muted-foreground">
+        <span>© 2026 Suvesh Pandey</span>
+        <span>All rights reserved</span>
       </footer>
     </section>
   );

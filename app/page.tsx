@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <div className="min-h-screen overflow-x-clip text-foreground antialiased">
       <Navbar />
-      <main className="relative mx-auto w-full max-w-[760px] px-5 sm:px-8">
+      <main className="relative mx-auto w-full max-w-[1040px] px-5 sm:px-8">
         <HeroSection />
         <AboutSection />
         <Experience />
