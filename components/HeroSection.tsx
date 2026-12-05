@@ -1,6 +1,6 @@
 "use client";
 
-import { Github, Linkedin, Twitter } from "lucide-react";
+import { Download, Github, Linkedin, Twitter } from "lucide-react";
 import { CONTACT } from "@/lib";
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -50,6 +50,14 @@ export default function HeroSection() {
               className="inline-flex items-center justify-center rounded-none border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
             >
               View experience
+            </a>
+            <a
+              href="/suvesh_resume.pdf"
+              download="Suvesh_Pandey_Resume.pdf"
+              className="inline-flex items-center justify-center gap-1.5 rounded-none border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+            >
+              <Download className="h-3.5 w-3.5 text-muted-foreground" />
+              Resume
             </a>
 
             <div className="ml-1 flex items-center gap-3 text-muted-foreground">
