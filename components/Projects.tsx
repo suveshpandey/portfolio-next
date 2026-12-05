@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, ChevronDown, Github } from "lucide-react";
+import { ArrowUpRight, Github, X } from "lucide-react";
 import { PROJECTS, type ProjectHighlight, type ProjectRepo } from "@/lib";
 import SectionHeader from "@/components/SectionHeader";
 
@@ -18,63 +18,95 @@ type ProjectItemData = {
   repos?: ProjectRepo[];
 };
 
-function ProjectCard({ project }: { project: ProjectItemData }) {
-  const [showHighlights, setShowHighlights] = useState(false);
+function ProjectModal({
+  project,
+  onClose,
+}: {
+  project: ProjectItemData;
+  onClose: () => void;
+}) {
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [onClose]);
 
   return (
-    <article className="rounded-none border border-border bg-card p-5 transition-colors hover:border-foreground/20">
-      {project.image && (
-        <div className="relative mb-4 aspect-[16/9] w-full overflow-hidden rounded-none border border-border bg-secondary">
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            sizes="(max-width: 768px) 100vw, 700px"
-            className="object-cover"
-          />
-        </div>
-      )}
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={project.title}
+    >
+      <div
+        data-lenis-prevent
+        className="relative max-h-[88vh] w-full max-w-4xl overflow-y-auto overscroll-contain border border-border bg-background shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Sticky Header */}
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-border bg-background px-6 py-4">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+                {project.title}
+              </h3>
+              {project.status && (
+                <span className="border border-border bg-card px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                  {project.status}
+                </span>
+              )}
+            </div>
+          </div>
 
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 className="text-base font-semibold tracking-tight text-foreground sm:text-lg">
-          {project.title}
-        </h3>
-        {project.status && (
-          <span className="shrink-0 rounded-none border border-accent-border bg-accent-muted px-2.5 py-0.5 font-mono text-[11px] text-accent">
-            {project.status}
-          </span>
-        )}
-      </div>
-
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-        {project.description}
-      </p>
-
-      {project.highlights && project.highlights.length > 0 && (
-        <div className="mt-3">
           <button
             type="button"
-            onClick={() => setShowHighlights((v) => !v)}
-            className="inline-flex items-center gap-1 font-mono text-xs text-accent transition-opacity hover:opacity-80"
+            onClick={onClose}
+            aria-label="Close modal"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-border bg-background text-muted-foreground transition-colors hover:text-foreground"
           >
-            <span>
-              {showHighlights
-                ? "Hide engineering details"
-                : `Engineering details (${project.highlights.length})`}
-            </span>
-            <ChevronDown
-              className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                showHighlights ? "rotate-180" : ""
-              }`}
-            />
+            <X className="h-4 w-4" />
           </button>
+        </div>
 
-          {showHighlights && (
-            <ul className="mt-2.5 flex list-disc flex-col gap-1.5 pl-4 marker:text-muted-foreground/50">
+        <div className="p-6">
+          {/* Optional image */}
+        {project.image && (
+          <div className="relative mt-5 aspect-[16/9] w-full overflow-hidden border border-border bg-secondary">
+            <Image
+              src={project.image}
+              alt={project.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 640px"
+              className="object-cover"
+            />
+          </div>
+        )}
+
+        {/* Description */}
+        <p className="mt-5 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+          {project.description}
+        </p>
+
+        {/* Engineering Highlights */}
+        {project.highlights && project.highlights.length > 0 && (
+          <div className="mt-6">
+            <h4 className="font-mono text-xs font-medium uppercase tracking-wider text-foreground">
+              Engineering Details
+            </h4>
+            <ul className="mt-3 flex list-disc flex-col gap-2 pl-4 marker:text-muted-foreground/50">
               {project.highlights.map((h, i) => (
                 <li
                   key={i}
-                  className="text-xs leading-relaxed text-muted-foreground sm:text-[13px]"
+                  className="text-sm leading-relaxed text-muted-foreground"
                 >
                   {h.label && (
                     <span className="font-medium text-foreground">
@@ -85,62 +117,170 @@ function ProjectCard({ project }: { project: ProjectItemData }) {
                 </li>
               ))}
             </ul>
+          </div>
+        )}
+
+        {/* All Technologies */}
+        <div className="mt-6">
+          <h4 className="font-mono text-xs font-medium uppercase tracking-wider text-foreground">
+            Tech Stack
+          </h4>
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {project.technologies.map((tech) => (
+              <span
+                key={tech}
+                className="border border-border bg-card px-2.5 py-1 font-mono text-xs text-muted-foreground"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Links */}
+        <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-border pt-4">
+          {project.live && (
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 bg-foreground px-3.5 py-2 font-mono text-xs font-medium text-background transition-opacity hover:opacity-90"
+            >
+              Live Demo
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          )}
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 border border-border bg-background px-3.5 py-2 font-mono text-xs text-foreground transition-colors hover:bg-secondary"
+            >
+              <Github className="h-3.5 w-3.5" />
+              Source
+            </a>
+          )}
+          {project.repos?.map((repo) => (
+            <a
+              key={repo.href}
+              href={repo.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 border border-border bg-background px-3.5 py-2 font-mono text-xs text-foreground transition-colors hover:bg-secondary"
+            >
+              <Github className="h-3.5 w-3.5" />
+              {repo.label}
+            </a>
+          ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProjectCard({
+  project,
+  onOpenDetails,
+}: {
+  project: ProjectItemData;
+  onOpenDetails: () => void;
+}) {
+  const visibleTech = project.technologies.slice(0, 5);
+  const extraTechCount = project.technologies.length - visibleTech.length;
+
+  return (
+    <article className="flex flex-col justify-between border border-border bg-card p-5 transition-colors hover:border-foreground/25">
+      <div>
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="text-base font-semibold leading-snug tracking-tight text-foreground">
+            {project.title}
+          </h3>
+          {project.status && (
+            <span className="shrink-0 border border-border bg-background px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+              {project.status}
+            </span>
           )}
         </div>
-      )}
 
-      <div className="mt-4 flex flex-wrap gap-1.5">
-        {project.technologies.map((tech) => (
-          <span
-            key={tech}
-            className="rounded-none border border-border bg-secondary px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
-          >
-            {tech}
-          </span>
-        ))}
+        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+          {project.description}
+        </p>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-3 border-t border-border pt-3.5">
-        {project.live && (
-          <a
-            href={project.live}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-xs font-medium text-foreground transition-colors hover:text-accent"
+      <div className="mt-4">
+        <div className="flex flex-wrap gap-1.5">
+          {visibleTech.map((tech) => (
+            <span
+              key={tech}
+              className="border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+            >
+              {tech}
+            </span>
+          ))}
+          {extraTechCount > 0 && (
+            <span className="border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+              +{extraTechCount}
+            </span>
+          )}
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+          <div className="flex flex-wrap items-center gap-3">
+            {project.live && (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-mono text-xs font-medium text-foreground transition-opacity hover:opacity-75"
+              >
+                Live Demo
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            )}
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <Github className="h-3.5 w-3.5" />
+                Source
+              </a>
+            )}
+            {project.repos?.map((repo) => (
+              <a
+                key={repo.href}
+                href={repo.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <Github className="h-3.5 w-3.5" />
+                {repo.label}
+              </a>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={onOpenDetails}
+            className="border border-border bg-background px-2.5 py-1 font-mono text-xs text-foreground transition-colors hover:bg-secondary"
           >
-            Live Demo
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-        )}
-        {project.github && (
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <Github className="h-3.5 w-3.5" />
-            Source
-          </a>
-        )}
-        {project.repos?.map((repo) => (
-          <a
-            key={repo.href}
-            href={repo.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <Github className="h-3.5 w-3.5" />
-            {repo.label}
-          </a>
-        ))}
+            Details
+          </button>
+        </div>
       </div>
     </article>
   );
 }
 
 export default function Projects() {
+  const [selectedProject, setSelectedProject] =
+    useState<ProjectItemData | null>(null);
+
   return (
     <section id="projects" className="section-wrapper w-full">
       <SectionHeader
@@ -148,11 +288,22 @@ export default function Projects() {
         subtitle="Selected systems, AI products, and full-stack applications."
       />
 
-      <div className="flex flex-col gap-5">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {(PROJECTS as ProjectItemData[]).map((project) => (
-          <ProjectCard key={project.title} project={project} />
+          <ProjectCard
+            key={project.title}
+            project={project}
+            onOpenDetails={() => setSelectedProject(project)}
+          />
         ))}
       </div>
+
+      {selectedProject && (
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
     </section>
   );
 }

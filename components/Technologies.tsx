@@ -1,40 +1,55 @@
 "use client";
 
-const pillars = [
+import SectionHeader from "@/components/SectionHeader";
+
+const skillGroups = [
   {
-    num: "01",
-    category: "Backend",
+    category: "Backend & Systems",
     items: [
-      "Node.js, TypeScript & Express",
-      "Python & FastAPI microservices",
-      "WebSockets, SSE & RBAC",
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "Python",
+      "FastAPI",
+      "WebSockets",
+      "Server-Sent Events",
+      "RBAC & Multi-Tenancy",
     ],
   },
   {
-    num: "02",
     category: "Frontend",
     items: [
-      "Next.js & React 19",
-      "Tailwind CSS & shadcn/ui",
-      "Web Audio API & real-time UI",
+      "Next.js",
+      "React 19",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Framer Motion",
+      "Web Audio API",
     ],
   },
   {
-    num: "03",
     category: "AI & Voice",
     items: [
-      "Pipecat, Deepgram & Cartesia",
-      "RAG pipelines & Gemini",
-      "Autonomous agents & tool use",
+      "Pipecat",
+      "Deepgram STT",
+      "Cartesia TTS",
+      "Google Gemini",
+      "RAG Pipelines",
+      "LLM Function Calling",
+      "Azure AI Speech",
     ],
   },
   {
-    num: "04",
-    category: "Infra & Data",
+    category: "Data & Infrastructure",
     items: [
-      "PostgreSQL, Prisma & Kysely",
-      "Redis, BullMQ & MongoDB",
+      "PostgreSQL",
+      "Prisma",
+      "Kysely",
+      "MongoDB",
+      "Redis",
+      "BullMQ",
       "AWS (S3, SES, Kendra, SQS)",
+      "Vercel Sandbox",
     ],
   },
 ];
@@ -42,40 +57,30 @@ const pillars = [
 export default function Technologies() {
   return (
     <section id="technologies" className="section-wrapper w-full">
-      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-        <div className="flex flex-wrap items-baseline gap-3">
-          <h2 className="text-xl font-bold tracking-tight text-foreground">
-            What I work on
-          </h2>
-          <span className="text-sm text-muted-foreground">
-            Not tied to one stack.
-          </span>
-        </div>
-        <a
-          href="#about"
-          className="text-sm font-medium text-blue-600 transition-colors hover:text-blue-700"
-        >
-          More about me →
-        </a>
-      </div>
+      <SectionHeader
+        title="Skills"
+        subtitle="Core technologies and systems I use to ship production software."
+      />
 
-      <div className="grid grid-cols-1 divide-y divide-border border border-border sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-        {pillars.map((pillar) => (
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {skillGroups.map((group) => (
           <div
-            key={pillar.num}
-            className="flex flex-col gap-2.5 p-5 sm:border-b sm:border-border lg:border-b-0"
+            key={group.category}
+            className="border border-border bg-card p-5"
           >
-            <span className="font-mono text-xs text-muted-foreground">
-              {pillar.num}
-            </span>
-            <h3 className="text-base font-semibold text-foreground">
-              {pillar.category}
+            <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-foreground">
+              {group.category}
             </h3>
-            <ul className="mt-0.5 flex list-disc flex-col gap-1.5 pl-4 text-sm text-muted-foreground marker:text-muted-foreground/50">
-              {pillar.items.map((item) => (
-                <li key={item}>{item}</li>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {group.items.map((item) => (
+                <span
+                  key={item}
+                  className="border border-border bg-background px-2.5 py-1 font-mono text-xs text-muted-foreground"
+                >
+                  {item}
+                </span>
               ))}
-            </ul>
+            </div>
           </div>
         ))}
       </div>
