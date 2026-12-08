@@ -1,6 +1,8 @@
 "use client";
 
-import { Download, Github, Linkedin, Twitter } from "lucide-react";
+import { Download } from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import { CONTACT } from "@/lib";
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
@@ -27,8 +29,8 @@ export default function HeroSection() {
           </h1>
 
           <p className="mt-4 text-lg leading-snug text-foreground/90 sm:text-xl">
-            An AI &amp; full-stack engineer at Euron, building real-time voice
-            agents, RAG, and production web systems.
+            An AI &amp; full-stack engineer building AI agents, real-time voice
+            systems, RAG, and production web applications.
           </p>
 
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
@@ -60,14 +62,14 @@ export default function HeroSection() {
               Resume
             </a>
 
-            <div className="ml-1 flex items-center gap-3 text-muted-foreground">
+            <div className="ml-1 flex items-center gap-3.5 text-muted-foreground">
               <a
                 href={CONTACT.github}
                 {...external}
                 aria-label="GitHub"
                 className="transition-colors hover:text-foreground"
               >
-                <Github className="h-4 w-4" />
+                <FaGithub className="h-[18px] w-[18px]" />
               </a>
               <a
                 href={CONTACT.linkedin}
@@ -75,15 +77,15 @@ export default function HeroSection() {
                 aria-label="LinkedIn"
                 className="transition-colors hover:text-foreground"
               >
-                <Linkedin className="h-4 w-4" />
+                <FaLinkedin className="h-[18px] w-[18px]" />
               </a>
               <a
                 href={CONTACT.twitter}
                 {...external}
-                aria-label="Twitter"
+                aria-label="X (Twitter)"
                 className="transition-colors hover:text-foreground"
               >
-                <Twitter className="h-4 w-4" />
+                <FaXTwitter className="h-[18px] w-[18px]" />
               </a>
             </div>
           </div>

@@ -110,7 +110,7 @@ function ProjectModal({
                 >
                   {h.label && (
                     <span className="font-medium text-foreground">
-                      {h.label} —{" "}
+                      {h.label} -{" "}
                     </span>
                   )}
                   {h.text}

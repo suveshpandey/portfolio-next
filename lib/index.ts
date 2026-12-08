@@ -65,7 +65,7 @@ export const PROJECTS = [
     title: "InferLoop.AI – Test-Driven AI Companion for Competitive Programming",
     image: "/images/projectsImg/inferloop-ai-img.png",
     description:
-      "An AI companion for DSA and competitive programming that proves its own suggestions. Every rewrite of your Python or C++ solution is executed against generated test cases inside a real sandbox, so the version you get back is the one with the highest measured pass-rate — not the one the model liked best.",
+      "An AI companion for DSA and competitive programming that proves its own suggestions. Every rewrite of your Python or C++ solution is executed against generated test cases inside a real sandbox, so the version you get back is the one with the highest measured pass-rate - not the one the model liked best.",
     highlights: [
       {
         label: "Five-agent loop",
@@ -89,7 +89,7 @@ export const PROJECTS = [
       },
       {
         label: "Production hardening",
-        text: "Argon2 password hashes, JOSE-signed JWTs and DB-backed refresh tokens; rate limits on LLM endpoints to cap credit burn; and transient-vs-persistent error classification that turns a cold start into a “waking up — retry” panel rather than a generic failure, backed by a SELECT 1 warmup on Neon at boot.",
+        text: "Argon2 password hashes, JOSE-signed JWTs and DB-backed refresh tokens; rate limits on LLM endpoints to cap credit burn; and transient-vs-persistent error classification that turns a cold start into a “waking up - retry” panel rather than a generic failure, backed by a SELECT 1 warmup on Neon at boot.",
       },
     ] as ProjectHighlight[],
     technologies: [
@@ -163,7 +163,7 @@ export const PROJECTS = [
       },
       {
         label: "Live collaboration",
-        text: "URL-based room sharing over WebSockets — authenticated users draw simultaneously and see each other's updates as they happen, across multiple rooms.",
+        text: "URL-based room sharing over WebSockets - authenticated users draw simultaneously and see each other's updates as they happen, across multiple rooms.",
       },
       {
         label: "Persistent boards",

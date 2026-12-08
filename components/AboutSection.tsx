@@ -12,7 +12,7 @@ export default function AboutSection() {
           I&apos;m a software engineer focused on building{" "}
           <span className="font-medium text-foreground">AI-powered products</span>.
           At <span className="font-medium text-foreground">Euron</span>, I&apos;ve
-          shipped production systems end to end — most recently a multi-tenant
+          shipped production systems end to end - most recently a multi-tenant
           CRM with a{" "}
           <span className="font-medium text-foreground">
             real-time AI voice-calling engine

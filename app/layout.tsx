@@ -7,8 +7,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 export const metadata: Metadata = {
-  title: "Suvesh Pandey — AI & Full Stack Engineer",
-  description: "AI & Full Stack Engineer — Portfolio",
+  title: "Suvesh Pandey - AI & Full Stack Engineer",
+  description: "AI & Full Stack Engineer - Portfolio",
   icons: {
     icon: "/favicon.png",
     shortcut: "/favicon.png",
