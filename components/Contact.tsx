@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check, Copy, Linkedin, Mail, Phone, Twitter } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, Phone } from "lucide-react";
+import { FaLinkedin } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 import { CONTACT } from "@/lib";
 
 const PHONE_DISPLAY = "+91 7224899871";
@@ -143,7 +145,7 @@ export default function Contact() {
               className="group flex items-center justify-between px-5 py-4 transition-colors hover:bg-card"
             >
               <div className="flex items-center gap-3">
-                <Linkedin className="h-4 w-4 text-foreground" />
+                <FaLinkedin className="h-4 w-4 text-foreground" />
                 <div>
                   <p className="text-sm font-semibold text-foreground">
                     Message on LinkedIn
@@ -163,7 +165,7 @@ export default function Contact() {
               className="group flex items-center justify-between px-5 py-4 transition-colors hover:bg-card"
             >
               <div className="flex items-center gap-3">
-                <Twitter className="h-4 w-4 text-foreground" />
+                <FaXTwitter className="h-4 w-4 text-foreground" />
                 <div>
                   <p className="text-sm font-semibold text-foreground">
                     DM on X

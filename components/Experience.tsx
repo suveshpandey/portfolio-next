@@ -25,7 +25,7 @@ const experiences: ExperienceEntry[] = [
     points: [
       <>
         Building <span className="font-medium text-foreground">Euron CRM</span>{" "}
-        — a multi-tenant B2B CRM (sales pipeline, leads &amp; deals, unified
+        - a multi-tenant B2B CRM (sales pipeline, leads &amp; deals, unified
         inbox, campaigns, payments, calendar) with an in-house{" "}
         <span className="font-medium text-foreground">
           real-time AI voice-calling engine
@@ -39,22 +39,22 @@ const experiences: ExperienceEntry[] = [
       </>,
       <>
         Built the AI phone agent (Python/FastAPI + Pipecat, Twilio Media Streams
-        over WebSocket) that talks to leads live — cascaded Deepgram STT → LLM
-        → Cartesia TTS with Silero VAD, tuned to sub-second turn latency — and
+        over WebSocket) that talks to leads live - cascaded Deepgram STT → LLM
+        → Cartesia TTS with Silero VAD, tuned to sub-second turn latency - and
         books meetings mid-call via LLM function-calling, writing outcomes
         straight to the CRM timeline.
       </>,
       <>
         Shipped the autonomous sales agent: spots hot leads, drafts
         context-grounded per-lead outreach, and runs multi-touch cadences that
-        escalate to AI calls — draft-first with an approval queue, cooldowns,
+        escalate to AI calls - draft-first with an approval queue, cooldowns,
         and reply-pause, keeping a human in control.
       </>,
       <>
-        Built omnichannel messaging — WhatsApp (Meta Cloud API) and email (AWS
+        Built omnichannel messaging - WhatsApp (Meta Cloud API) and email (AWS
         SES) into a unified inbox with delivery tracking, a journeys/campaign
         engine, Razorpay/Stripe payment links, and inbound lead-capture webhooks
-        — hardened with strict per-tenant isolation, RBAC, and a durable
+        - hardened with strict per-tenant isolation, RBAC, and a durable
         Redis/BullMQ job scheduler.
       </>,
       <>
@@ -63,14 +63,14 @@ const experiences: ExperienceEntry[] = [
         <span className="font-medium text-foreground">
           live transcription of voices during meetings and calls
         </span>{" "}
-        that turns conversations into SOAP notes and medical codes — built on
+        that turns conversations into SOAP notes and medical codes - built on
         Azure AI Speech (medical transcription) with email via Azure
         Communication Services.
       </>,
       <>
         Built <span className="font-medium text-foreground">EuronTracker</span>,
-        a Jira-class internal project-management platform — multi-view Kanban,
-        real-time chat, time tracking, and analytics — with a three-tier RBAC
+        a Jira-class internal project-management platform - multi-view Kanban,
+        real-time chat, time tracking, and analytics - with a three-tier RBAC
         system and 80+ REST endpoints.
       </>,
     ],
