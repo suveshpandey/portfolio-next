@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import GitHubCalendar from "react-github-calendar";
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 import SectionHeader from "@/components/SectionHeader";
 
 const githubAccounts = [
@@ -59,18 +60,18 @@ export default function CodingProfiles() {
         subtitle="Open-source activity and competitive programming."
       />
 
-      <div className="border border-border bg-background">
+      <div className="overflow-hidden rounded-lg border border-border bg-background">
         {/* Top bar: Personal / Work toggle + GitHub link */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-card px-4 py-3">
           <div className="flex items-center gap-2">
-            <Github className="h-4 w-4 text-foreground" />
+            <FaGithub className="h-4 w-4 text-foreground" />
             <span className="text-xs font-semibold text-foreground">
               GitHub Contributions
             </span>
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex border border-border bg-background">
+            <div className="inline-flex overflow-hidden rounded-md border border-border bg-background">
               {githubAccounts.map((acc) => {
                 const isActive = acc.id === selectedId;
                 return (
@@ -94,7 +95,7 @@ export default function CodingProfiles() {
               href={activeAccount.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 border border-border bg-background px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex items-center gap-1 rounded-md border border-border bg-background px-2.5 py-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
             >
               @{activeAccount.username}
               <ArrowUpRight className="h-3 w-3" />
@@ -125,10 +126,10 @@ export default function CodingProfiles() {
             href={p.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between border border-border bg-card px-4 py-3 transition-colors hover:border-foreground/25"
+            className="group flex items-center justify-between rounded-lg border border-border bg-card px-4 py-3 transition-colors hover:border-foreground/25"
           >
             <div className="flex items-center gap-3">
-              <div className="relative h-7 w-7 shrink-0 overflow-hidden bg-secondary p-1">
+              <div className="relative h-7 w-7 shrink-0 overflow-hidden rounded-md bg-secondary p-1">
                 <Image
                   src={p.icon}
                   alt={p.name}

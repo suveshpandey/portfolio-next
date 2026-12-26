@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
-import { ArrowUpRight, Github, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
+import { FaGithub } from "react-icons/fa";
 import { PROJECTS, type ProjectHighlight, type ProjectRepo } from "@/lib";
 import SectionHeader from "@/components/SectionHeader";
 
@@ -39,28 +41,27 @@ function ProjectModal({
     };
   }, [onClose]);
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={project.title}
     >
       <div
-        data-lenis-prevent
-        className="relative max-h-[88vh] w-full max-w-4xl overflow-y-auto overscroll-contain border border-border bg-background shadow-2xl"
+        className="relative max-h-[88vh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-lg border border-border bg-background shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Sticky Header */}
-        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-border bg-background px-6 py-4">
+        <div className="sticky top-0 z-10 flex items-start justify-between gap-4 rounded-t-lg border-b border-border bg-background px-6 py-4">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
                 {project.title}
               </h3>
               {project.status && (
-                <span className="border border-border bg-card px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                <span className="rounded-md border border-border bg-card px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                   {project.status}
                 </span>
               )}
@@ -71,7 +72,7 @@ function ProjectModal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-border bg-background text-muted-foreground transition-colors hover:text-foreground"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-border bg-background text-muted-foreground transition-colors hover:text-foreground"
           >
             <X className="h-4 w-4" />
           </button>
@@ -80,7 +81,7 @@ function ProjectModal({
         <div className="p-6">
           {/* Optional image */}
         {project.image && (
-          <div className="relative mt-5 aspect-[16/9] w-full overflow-hidden border border-border bg-secondary">
+          <div className="relative mt-5 aspect-[16/9] w-full overflow-hidden rounded-md border border-border bg-secondary">
             <Image
               src={project.image}
               alt={project.title}
@@ -129,7 +130,7 @@ function ProjectModal({
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="border border-border bg-card px-2.5 py-1 font-mono text-xs text-muted-foreground"
+                className="rounded-md border border-border bg-card px-2.5 py-1 font-mono text-xs text-muted-foreground"
               >
                 {tech}
               </span>
@@ -144,8 +145,9 @@ function ProjectModal({
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 bg-foreground px-3.5 py-2 font-mono text-xs font-medium text-background transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-md border border-emerald-600/30 bg-emerald-500/10 px-3.5 py-2 font-mono text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/20 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-400 dark:hover:bg-emerald-400/20"
             >
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
               Live Demo
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
@@ -155,9 +157,9 @@ function ProjectModal({
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border border-border bg-background px-3.5 py-2 font-mono text-xs text-foreground transition-colors hover:bg-secondary"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3.5 py-2 font-mono text-xs text-foreground transition-colors hover:bg-secondary"
             >
-              <Github className="h-3.5 w-3.5" />
+              <FaGithub className="h-3.5 w-3.5" />
               Source
             </a>
           )}
@@ -167,16 +169,17 @@ function ProjectModal({
               href={repo.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 border border-border bg-background px-3.5 py-2 font-mono text-xs text-foreground transition-colors hover:bg-secondary"
+              className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-3.5 py-2 font-mono text-xs text-foreground transition-colors hover:bg-secondary"
             >
-              <Github className="h-3.5 w-3.5" />
+              <FaGithub className="h-3.5 w-3.5" />
               {repo.label}
             </a>
           ))}
           </div>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
 
@@ -191,14 +194,14 @@ function ProjectCard({
   const extraTechCount = project.technologies.length - visibleTech.length;
 
   return (
-    <article className="flex flex-col justify-between border border-border bg-card p-5 transition-colors hover:border-foreground/25">
+    <article className="flex flex-col justify-between rounded-lg border border-border bg-card p-5 transition-colors hover:border-foreground/25">
       <div>
         <div className="flex items-start justify-between gap-2">
           <h3 className="text-base font-semibold leading-snug tracking-tight text-foreground">
             {project.title}
           </h3>
           {project.status && (
-            <span className="shrink-0 border border-border bg-background px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+            <span className="shrink-0 rounded-md border border-border bg-background px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
               {project.status}
             </span>
           )}
@@ -214,13 +217,13 @@ function ProjectCard({
           {visibleTech.map((tech) => (
             <span
               key={tech}
-              className="border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
+              className="rounded-md border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground"
             >
               {tech}
             </span>
           ))}
           {extraTechCount > 0 && (
-            <span className="border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
+            <span className="rounded-md border border-border bg-background px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
               +{extraTechCount}
             </span>
           )}
@@ -233,8 +236,9 @@ function ProjectCard({
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 font-mono text-xs font-medium text-foreground transition-opacity hover:opacity-75"
+                className="inline-flex items-center gap-1.5 rounded-md border border-emerald-600/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-xs font-medium text-emerald-700 transition-colors hover:bg-emerald-500/20 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-400 dark:hover:bg-emerald-400/20"
               >
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
                 Live Demo
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
@@ -246,7 +250,7 @@ function ProjectCard({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
               >
-                <Github className="h-3.5 w-3.5" />
+                <FaGithub className="h-3.5 w-3.5" />
                 Source
               </a>
             )}
@@ -258,7 +262,7 @@ function ProjectCard({
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
               >
-                <Github className="h-3.5 w-3.5" />
+                <FaGithub className="h-3.5 w-3.5" />
                 {repo.label}
               </a>
             ))}
@@ -267,7 +271,7 @@ function ProjectCard({
           <button
             type="button"
             onClick={onOpenDetails}
-            className="border border-border bg-background px-2.5 py-1 font-mono text-xs text-foreground transition-colors hover:bg-secondary"
+            className="rounded-md border border-border bg-background px-2.5 py-1 font-mono text-xs text-foreground transition-colors hover:bg-secondary"
           >
             Details
           </button>
