@@ -66,7 +66,7 @@ export default function Technologies() {
         {skillGroups.map((group) => (
           <div
             key={group.category}
-            className="border border-border bg-card p-5"
+            className="rounded-lg border border-border bg-card p-5"
           >
             <h3 className="font-mono text-xs font-medium uppercase tracking-wider text-foreground">
               {group.category}
@@ -75,7 +75,7 @@ export default function Technologies() {
               {group.items.map((item) => (
                 <span
                   key={item}
-                  className="border border-border bg-background px-2.5 py-1 font-mono text-xs text-muted-foreground"
+                  className="rounded-md border border-border bg-background px-2.5 py-1 font-mono text-xs text-muted-foreground"
                 >
                   {item}
                 </span>

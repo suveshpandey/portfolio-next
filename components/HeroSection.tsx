@@ -21,7 +21,7 @@ export default function HeroSection() {
         {/* Left: Intro */}
         <div>
           <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground">
-            AI &amp; Full-Stack Engineer · Euron
+            AI &amp; Full-Stack Engineer
           </p>
 
           <h1 className="mt-3 text-2xl font-semibold tracking-tight text-foreground sm:text-[1.75rem]">
@@ -43,20 +43,14 @@ export default function HeroSection() {
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <a
               href="#contact"
-              className="inline-flex items-center justify-center rounded-none bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
+              className="inline-flex items-center justify-center rounded-md bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
             >
               Get in touch
             </a>
             <a
-              href="#experience"
-              className="inline-flex items-center justify-center rounded-none border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
-            >
-              View experience
-            </a>
-            <a
               href="/suvesh_resume.pdf"
               download="Suvesh_Pandey_Resume.pdf"
-              className="inline-flex items-center justify-center gap-1.5 rounded-none border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+              className="inline-flex items-center justify-center gap-1.5 rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
             >
               <Download className="h-3.5 w-3.5 text-muted-foreground" />
               Resume
@@ -92,7 +86,7 @@ export default function HeroSection() {
         </div>
 
         {/* Right: At a glance table */}
-        <div className="overflow-hidden rounded-none border border-border bg-background">
+        <div className="overflow-hidden rounded-lg border border-border bg-background">
           <div className="border-b border-border bg-card px-4 py-2.5 text-xs font-semibold text-foreground">
             At a glance
           </div>

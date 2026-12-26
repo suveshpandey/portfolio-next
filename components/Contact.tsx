@@ -43,7 +43,7 @@ export default function Contact() {
           Hiring? I&apos;d like to hear about it.
         </h2>
 
-        <div className="mt-7 border border-border bg-background">
+        <div className="mt-7 overflow-hidden rounded-lg border border-border bg-background">
           {/* Header bar */}
           <div className="flex items-center justify-between border-b border-border bg-card px-5 py-3 text-xs">
             <span className="font-semibold text-foreground">
@@ -61,7 +61,7 @@ export default function Contact() {
               <div className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 text-muted-foreground" />
                 <span className="text-sm font-medium text-foreground">Email</span>
-                <span className="border border-border bg-card px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                <span className="rounded-md border border-border bg-card px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                   BEST FOR WORK
                 </span>
               </div>
@@ -73,14 +73,14 @@ export default function Contact() {
               <div className="mt-4 flex flex-wrap items-center gap-2.5">
                 <a
                   href={`mailto:${CONTACT.email}`}
-                  className="inline-flex items-center justify-center bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
+                  className="inline-flex items-center justify-center rounded-md bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
                 >
                   Email me
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
                 >
                   {copiedEmail ? (
                     <>
@@ -111,14 +111,14 @@ export default function Contact() {
               <div className="mt-4 flex flex-wrap items-center gap-2.5">
                 <a
                   href={`tel:${PHONE_DISPLAY.replace(/\s+/g, "")}`}
-                  className="inline-flex items-center justify-center bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
+                  className="inline-flex items-center justify-center rounded-md bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-90"
                 >
                   Call me
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyPhone}
-                  className="inline-flex items-center gap-1.5 border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
                 >
                   {copiedPhone ? (
                     <>
