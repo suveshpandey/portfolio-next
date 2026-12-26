@@ -56,6 +56,7 @@ export const PROJECTS = [
       "AWS S3",
       "Vitest",
     ],
+    live: "https://intervioai.vercel.app/",
     repos: [
       { label: "Backend", href: "https://github.com/suveshpandey/intervio-backend" },
       { label: "Frontend", href: "https://github.com/suveshpandey/intervio-frontend" },
@@ -251,5 +252,5 @@ export const CONTACT = {
   github: "https://github.com/suveshpandey",
   twitter: "https://twitter.com/suvesh_298",
   resume:
-    "https://drive.google.com/file/d/1DLZrav7L9W2t5f3L6q3cnJzRiUr-fxzO/view"
+    "https://drive.google.com/file/d/1nwbfYcuF_GILwOQXa4xt5BWVbGzV_QXB/view"
 };
